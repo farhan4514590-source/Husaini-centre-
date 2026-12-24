@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Husaini Centre</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body {
+      background: #f6f4ee;
+      color: #1f2937;
+      padding-bottom: 90px;
+      background-image: radial-gradient(rgba(6, 78, 59, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+      color: #fef3c7;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 8px;
+      border-bottom: 3px solid #d4af37;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+    header h1 {
+      font-size: 17px;
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 0.4px;
+      color: #fde68a;
+    }
+    .header-btns { display: flex; gap: 6px; }
+    .btn-top {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .cart-btn { background: #d4af37; color: #022c22; }
+    .admin-btn { background: #065f46; color: #fef3c7; border: 1px solid #d4af37; }
+
+    .bismillah-bar {
+      text-align: center;
+      background: #065f46;
+      color: #fde68a;
+      font-size: 14px;
+      padding: 6px 10px;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .container { max-width: 900px; margin: auto; padding: 14px; }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #c9b98b;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #064e3b;
+      box-shadow: 0 0 0 2px rgba(6, 78, 59, 0.15);
+    }
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .cat-btn {
+      padding: 6px 14px;
+      border: 1px solid #d4af37;
+      background: #fffdf7;
+      color: #064e3b;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .cat-btn.active {
+      background: #064e3b;
+      color: #fde68a;
+      border-color: #064e3b;
+    }
+
+    /* Products Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #fffdf9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e7dec5;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: #ede9dc;
+      border-bottom: 2px solid #d4af37;
+    }
+    .card-body { padding: 10px; }
+    .card-title { font-size: 14px; font-weight: bold; margin-bottom: 3px; color: #022c22; }
+    .card-cat { font-size: 11px; color: #6b7280; margin-bottom: 6px; }
+    .card-price { font-size: 15px; font-weight: bold; color: #065f46; margin-bottom: 8px; }
+    .primary-btn {
+      width: 100%;
+      padding: 9px;
+      background: #064e3b;
+      color: #fde68a;
+      border: 1px solid #d4af37;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .primary-btn:active { background: #022c22; }
+    .edit-btn {
+      background: #d4af37;
+      color: #022c22;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 4px;
+    }
+    .danger-btn {
+      background: #b91c1c;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .cancel-btn {
+      width: 100%;
+      padding: 8px;
+      background: #6b7280;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      display: none;
+    }
+    .success-btn {
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      color: #fde68a;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Bulk Status & Dynamic Product Filter Buttons */
+    .bulk-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .bulk-btn {
+      border: none;
+      padding: 8px 6px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .bulk-pending { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+    .bulk-confirm { background: #bbf7d0; color: #166534; border: 1px solid #22c55e; }
+    .bulk-deliver { background: #bfdbfe; color: #1e40af; border: 1px solid #3b82f6; }
+
+    .order-stats-grid {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .stat-btn {
+      min-width: 86px;
+      flex: 1 0 auto;
+      background: #fffdf7;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: #064e3b;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .stat-btn span {
+      display: block;
+      font-size: 16px;
+      margin-top: 2px;
+      color: #022c22;
+    }
+    .stat-btn.active {
+      background: #064e3b;
+      color: #fde68a;
+    }
+    .stat-btn.active span { color: #fde68a; }
+
+    /* Admin Panel */
+    #adminPanel { display: none; }
+    .admin-box {
+      background: #fffdf9;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e7dec5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .admin-box h2 { font-size: 16px; margin-bottom: 10px; color: #064e3b; }
+    .form-grid { display: flex; flex-direction: column; gap: 9px; }
+    .field-label { font-size: 12px; color: #064e3b; font-weight: bold; margin-bottom: -4px; }
+    .upload-label {
+      display: block;
+      padding: 10px;
+      border: 2px dashed #064e3b;
+      background: #ecfdf5;
+      color: #064e3b;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #imgPreview {
+      display: none;
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #d4af37;
+    }
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee6d0;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .admin-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #d4af37;
+      margin-right: 8px;
+    }
+    .admin-item-left { display: flex; align-items: center; }
+    .admin-actions { display: flex; align-items: center; flex-shrink: 0; }
+    .order-card {
+      border: 1px solid #e7dec5;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f9f7f1;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .cancel-reason-box {
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #fee2e2;
+      border-left: 3px solid #b91c1c;
+      color: #7f1d1d;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+      background: #fef08a;
+      color: #854d0e;
+    }
+    .status-Confirmed { background: #bbf7d0; color: #166534; }
+    .status-Delivered { background: #bfdbfe; color: #1e40af; }
+    .status-Cancelled { background: #fecaca; color: #991b1b; }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.72);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+    .modal {
+      background: #fffdf9;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 2px solid #d4af37;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #064e3b;
+    }
+    .close-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: #064e3b; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee6d0;
+      font-size: 14px;
+    }
+    .qty-controls button {
+      padding: 2px 8px;
+      margin: 0 3px;
+      border: 1px solid #064e3b;
+      background: #ecfdf5;
+      color: #064e3b;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .total { font-size: 16px; font-weight: bold; margin: 12px 0; text-align: right; color: #064e3b; }
+    .upi-box {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #064e3b;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .upi-link {
+      display: inline-block;
+      background: #064e3b;
+      color: #fde68a;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin: 6px 0;
+      font-weight: bold;
+    }
+    .tab-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      border: 1px solid #d4af37;
+      background: #fffdf9;
+      color: #064e3b;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #064e3b; color: #fde68a; border-color: #064e3b; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 onclick="secretAdminTap()">🌙 Husaini Centre</h1>
+    <div class="header-btns">
+      <button class="btn-top cart-btn" id="cartBtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+      <button class="btn-top admin-btn" id="switchBtn" onclick="toggleAdminMode()" style="display:none;">🛍️ Store</button>
+    </div>
+  </header>
+  <div class="bismillah-bar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+
+  <!-- CUSTOMER PANEL -->
+  <div class="container" id="customerPanel">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Product search karein..." onkeyup="renderProducts()" />
+      <div class="categories" id="categoryTabs"></div>
+    </div>
+    <div class="products" id="productList"></div>
+
+    <!-- Track Order & Customer Account -->
+    <div style="margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <button class="primary-btn" onclick="openTrackModal()">🔍 Order Track</button>
+      <button class="primary-btn" onclick="openAccountModal()">👤 Mera Account</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL (Hidden - 5 taps on store name + PIN) -->
+  <div class="container" id="adminPanel">
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchAdminTab('products', this)">📦 Products Manage</button>
+      <button class="tab-btn" onclick="switchAdminTab('orders', this)">🧾 Orders & Settings</button>
+    </div>
+
+    <!-- Admin Products Tab -->
+    <div id="adminProductsTab">
+      <div class="admin-box">
+        <h2 id="prodFormTitle">+ Naya Product Add Karein</h2>
+        <div class="form-grid">
+          <input type="text" id="newProdName" placeholder="Product ka Naam (jaise: Smart Watch)" />
+          <input type="text" id="newProdCat" placeholder="Category (Optional, jaise: Watch / Ring)" />
+          <input type="number" id="newProdPrice" placeholder="Price (₹ me, sirf number)" />
+
+          <label class="upload-label" for="newProdImgFile">
+            📷 Gallery se Product Photo Upload Karein
+          </label>
+          <input type="file" id="newProdImgFile" accept="image/*" style="display:none;" onchange="previewImage(event)" />
+          <img id="imgPreview" alt="Preview" />
+
+          <button class="primary-btn" id="prodSubmitBtn" onclick="addProduct()">Add Product</button>
+          <button class="cancel-btn" id="prodCancelBtn" onclick="cancelEdit()">Cancel Edit</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h2>Maujooda Products (<span id="adminProdCount">0</span>)</h2>
+        <div id="adminProductList"></div>
+      </div>
+    </div>
+
+    <!-- Admin Orders & Settings Tab -->
+    <div id="adminOrdersTab" style="display:none;">
+      <div class="admin-box">
+        <h2>⚙️ Store Settings (WhatsApp, UPI & Telegram Bot)</h2>
+        <div class="form-grid">
+          <label class="field-label">WhatsApp Number (91 ke saath):</label>
+          <input type="text" id="setWhatsapp" placeholder="e.g. 918735041472" />
+
+          <label class="field-label">UPI ID:</label>
+          <input type="text" id="setUpi" placeholder="e.g. farhan@upi" />
+
+          <label class="field-label">Telegram Bot Token:</label>
+          <input type="text" id="setBotToken" placeholder="Bot Token daalein" />
+
+          <label class="field-label">Telegram Bot Link (Optional):</label>
+          <input type="text" id="setBotLink" placeholder="e.g. https://t.me/your_bot" />
+
+          <label class="field-label">Telegram Login PIN:</label>
+          <input type="text" id="setBotPin" placeholder="e.g. 7210" />
+
+          <button class="primary-btn" onclick="saveStoreSettings()">Settings Save Karein</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h2>🔐 Admin PIN Badlein</h2>
+        <div class="form-grid">
+          <input type="password" id="oldPinInput" placeholder="Purana PIN daalein" />
+          <input type="password" id="newPinInput" placeholder="Naya PIN daalein" />
+          <button class="primary-btn" onclick="changeAdminPin()">PIN Update Karein</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h2>Saare Orders (<span id="adminOrderCount">0</span>)</h2>
+
+        <!-- Dynamic Product-Wise Order Filter & Count -->
+        <div class="order-stats-grid" id="dynamicOrderStats"></div>
+
+        <div class="bulk-actions">
+          <button class="bulk-btn bulk-pending" onclick="updateAllOrdersStatus('Pending')">Pending All</button>
+          <button class="bulk-btn bulk-confirm" onclick="updateAllOrdersStatus('Confirmed')">Confirm All</button>
+          <button class="bulk-btn bulk-deliver" onclick="updateAllOrdersStatus('Delivered')">Deliver All</button>
+        </div>
+        <div id="adminOrderList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT MODAL (Online UPI Only) -->
+  <div class="modal-bg" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Aapka Cart & Checkout</h2>
+        <button class="close-btn" onclick="closeCart()">✖</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total">Total Bill: ₹<span id="cartTotal">0</span></div>
+
+      <div class="form-grid">
+        <input type="text" id="custName" placeholder="Aapka Poora Naam" />
+        <input type="tel" id="custPhone" placeholder="Mobile Number" />
+        <textarea id="custAddress" rows="2" placeholder="Poora Address (City, Pincode)"></textarea>
+
+        <div class="upi-box" id="upiBox">
+          <p style="margin-bottom:4px;"><strong>💳 Online Payment (UPI Only)</strong></p>
+          <p>UPI ID: <strong id="myUpiId"></strong></p>
+          <a id="upiPayLink" class="upi-link" href="#">📱 Pay Now with UPI App</a>
+          <input type="text" id="utrNo" placeholder="Payment ke baad 12-digit UTR / Ref No." />
+        </div>
+
+        <button class="success-btn" onclick="placeOrder()">✅ Order Confirm Karein</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER TRACK MODAL -->
+  <div class="modal-bg" id="trackModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🔍 Order Track Karein</h2>
+        <button class="close-btn" onclick="closeTrackModal()">✖</button>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="trackOrderId" placeholder="Order ID daalein (e.g. ORD12345)" />
+        <button class="primary-btn" onclick="trackOrder()">Track Karein</button>
+      </div>
+      <div id="trackResult" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER ACCOUNT MODAL -->
+  <div class="modal-bg" id="accountModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👤 Mera Account</h2>
+        <button class="close-btn" onclick="closeAccountModal()">✖</button>
+      </div>
+
+      <div id="authBox" class="form-grid">
+        <input type="tel" id="accPhone" placeholder="Mobile Number" />
+        <input type="password" id="accPass" placeholder="Password" />
+        <button class="primary-btn" onclick="loginOrSignup()">Login / Naya Account Banayein</button>
+      </div>
+
+      <div id="accountDashboard" style="display:none;">
+        <p style="font-size:13px; margin-bottom:10px;">
+          Logged in: <strong id="loggedPhone"></strong>
+          <button class="danger-btn" style="float:right; padding:4px 8px;" onclick="logoutAccount()">Logout</button>
+        </p>
+        <div id="myOrdersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // AAPKI SETTINGS (Sab kuch Admin Panel se badal sakte hain)
+    let ADMIN_PIN = localStorage.getItem("husaini_admin_pin") || "1234";
+    let WHATSAPP_NUMBER = localStorage.getItem("hc_whatsapp") || "918735041472";
+    let UPI_ID = localStorage.getItem("hc_upi") || "farhan@upi";
+    const STORE_NAME = "Husaini Centre";
+    let TELEGRAM_BOT_TOKEN = localStorage.getItem("hc_bot_token") || "9131286433:AAF8xhVNmlUBrU1YmGgtIXa0oCJ7pze-KPg";
+    let TELEGRAM_BOT_LINK = localStorage.getItem("hc_bot_link") || "";
+    let TELEGRAM_LOGIN_PIN = localStorage.getItem("hc_bot_pin") || "7210";
+
+    const defaultProducts = [
+      { id: 1, name: "Smart Watch", category: "Watches", price: 1299, img: "https://via.placeholder.com/300x200/064e3b/fde68a?text=Smart+Watch" },
+      { id: 2, name: "Royal Ring", category: "Rings", price: 499, img: "https://via.placeholder.com/300x200/064e3b/fde68a?text=Royal+Ring" },
+      { id: 3, name: "Golden Bracelet", category: "Bracelets", price: 799, img: "https://via.placeholder.com/300x200/064e3b/fde68a?text=Bracelet" }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("store_products")) || defaultProducts;
+    let orders = JSON.parse(localStorage.getItem("store_orders")) || [];
+    let customers = JSON.parse(localStorage.getItem("store_customers")) || {};
+    let currentCustomer = localStorage.getItem("current_customer") || null;
+    let cart = [];
+    let currentFilterProduct = "All";
+    let adminOrderFilter = "All";
+    let isAdmin = false;
+    let tapCount = 0;
+    let tapTimer;
+    let uploadedImgData = "";
+    let editingProductId = null;
+
+    function saveData() {
+      try {
+        localStorage.setItem("store_products", JSON.stringify(products));
+        localStorage.setItem("store_orders", JSON.stringify(orders));
+      } catch (e) {
+        alert("Storage full ho gaya hai. Chhoti size ki photo upload karein ya purane products delete karein.");
+      }
+    }
+
+    // STORE SETTINGS (Admin Panel)
+    function loadStoreSettingsToForm() {
+      document.getElementById("setWhatsapp").value = WHATSAPP_NUMBER;
+      document.getElementById("setUpi").value = UPI_ID;
+      document.getElementById("setBotToken").value = TELEGRAM_BOT_TOKEN;
+      document.getElementById("setBotLink").value = TELEGRAM_BOT_LINK;
+      document.getElementById("setBotPin").value = TELEGRAM_LOGIN_PIN;
+    }
+
+    function saveStoreSettings() {
+      const wa = document.getElementById("setWhatsapp").value.trim().replace(/\D/g, "");
+      const upi = document.getElementById("setUpi").value.trim();
+      const token = document.getElementById("setBotToken").value.trim();
+      const botLink = document.getElementById("setBotLink").value.trim();
+      const pin = document.getElementById("setBotPin").value.trim();
+
+      if (!wa || !upi || !token || !pin) {
+        alert("Kripya WhatsApp Number, UPI ID, Bot Token aur Telegram PIN zaroor bharein.");
+        return;
+      }
+
+      WHATSAPP_NUMBER = wa;
+      UPI_ID = upi;
+      TELEGRAM_BOT_TOKEN = token;
+      TELEGRAM_BOT_LINK = botLink;
+      TELEGRAM_LOGIN_PIN = pin;
+
+      localStorage.setItem("hc_whatsapp", wa);
+      localStorage.setItem("hc_upi", upi);
+      localStorage.setItem("hc_bot_token", token);
+      localStorage.setItem("hc_bot_link", botLink);
+      localStorage.setItem("hc_bot_pin", pin);
+
+      updateUPILink();
+      alert("Saari settings save ho gayi hain!");
+    }
+
+    // IMAGE UPLOAD & PREVIEW
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedImgData = e.target.result;
+        const preview = document.getElementById("imgPreview");
+        preview.src = uploadedImgData;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // SECRET ADMIN TAP (5 taps within 2 seconds)
+    function secretAdminTap() {
+      if (isAdmin) return;
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        toggleAdminMode();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+      }
+    }
+
+    // PANEL SWITCHING
+    function toggleAdminMode() {
+      if (!isAdmin) {
+        const pin = prompt("Admin Panel kholne ke liye PIN daalein:");
+        if (pin !== ADMIN_PIN) {
+          if (pin !== null) alert("Galat PIN!");
+          return;
+        }
+        isAdmin = true;
+        document.getElementById("customerPanel").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        document.getElementById("cartBtn").style.display = "none";
+        document.getElementById("switchBtn").style.display = "inline-block";
+        document.getElementById("switchBtn").innerText = "🛍️ Store";
+        loadStoreSettingsToForm();
+        renderAdminProducts();
+        renderAdminOrders();
+      } else {
+        isAdmin = false;
+        cancelEdit();
+        document.getElementById("customerPanel").style.display = "block";
+        document.getElementById("adminPanel").style.display = "none";
+        document.getElementById("cartBtn").style.display = "inline-block";
+        document.getElementById("switchBtn").style.display = "none";
+        renderCategoryTabs();
+        renderProducts();
+      }
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("adminProductsTab").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("adminOrdersTab").style.display = tab === "orders" ? "block" : "none";
+      if (tab === "orders") {
+        loadStoreSettingsToForm();
+        renderAdminOrders();
+      }
+    }
+
+    // DYNAMIC CUSTOMER TABS (All + Aapke Product Names)
+    function renderCategoryTabs() {
+      const tabsBox = document.getElementById("categoryTabs");
+      const names = ["All", ...new Set(products.map(p => p.name))];
+      if (!names.includes(currentFilterProduct)) currentFilterProduct = "All";
+
+      tabsBox.innerHTML = names.map(name => `
+        <button class="cat-btn ${currentFilterProduct === name ? "active" : ""}" onclick="filterProductTab('${name.replace(/'/g, "\\'")}')">
+          ${name}
+        </button>
+      `).join("");
+    }
+
+    function filterProductTab(name) {
+      currentFilterProduct = name;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    // CUSTOMER FUNCTIONS
+    function renderProducts() {
+      const list = document.getElementById("productList");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      list.innerHTML = "";
+
+      const filtered = products.filter(p =>
+        (currentFilterProduct === "All" || p.name === currentFilterProduct) &&
+        (p.name.toLowerCase().includes(query) || (p.category || "").toLowerCase().includes(query))
+      );
+
+      if (filtered.length === 0) {
+        list.innerHTML = "<p>Koi product nahi mila.</p>";
+        return;
+      }
+
+      filtered.forEach(p => {
+        list.innerHTML += `
+          <div class="card">
+            <img src="${p.img}" alt="${p.name}" />
+            <div class="card-body">
+              <div class="card-title">${p.name}</div>
+              <div class="card-cat">${p.category || "Husaini Centre"}</div>
+              <div class="card-price">₹${p.price}</div>
+              <button class="primary-btn" onclick="addToCart(${p.id})">+ Add to Cart</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      else {
+        const prod = products.find(p => p.id === id);
+        if (prod) cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+      updateUPILink();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartCount").innerText = count;
+      document.getElementById("cartTotal").innerText = total;
+
+      const box = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        box.innerHTML = "<p style='color:#666; text-align:center;'>Cart khaali hai.</p>";
+        return;
+      }
+
+      box.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <strong>${i.name}</strong><br/>
+            <small>₹${i.price} x ${i.qty} = ₹${i.price * i.qty}</small>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${i.id}, -1)">-</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateUPILink() {
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("myUpiId").innerText = UPI_ID;
+      document.getElementById("upiPayLink").href =
+        `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(STORE_NAME)}&am=${total}&cu=INR`;
+    }
+
+    function openCart() {
+      updateCartUI();
+      updateUPILink();
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert("Pehle kam se kam 1 product cart me add karein!");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const utr = document.getElementById("utrNo").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Kripya apna naam, mobile number aur address bharein.");
+        return;
+      }
+      if (!utr) {
+        alert("Online UPI payment karne ke baad UTR / Ref No. daalein.");
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const productNames = [...new Set(cart.map(i => i.name))];
+      const newOrder = {
+        id: "ORD" + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString("en-IN"),
+        name, phone, address,
+        mode: "UPI",
+        utr,
+        total,
+        status: "Pending",
+        cancelReason: "",
+        productNames,
+        items: cart.map(i => `${i.name} (x${i.qty})`).join(", ")
+      };
+
+      orders.unshift(newOrder);
+      saveData();
+
+      let msg = `Naya Order #${newOrder.id}\n\nItems: ${newOrder.items}\nTotal Bill: ₹${total}\nPayment: Online UPI\nUTR No.: ${utr}\n\nCustomer:\nNaam: ${name}\nPhone: ${phone}\nAddress: ${address}`;
+
+      // 1. Smart Telegram Connection
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates`)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.ok || !data.result) return;
+          const matchedChatIds = new Set();
+          data.result.forEach(update => {
+            const m = update.message;
+            if (m && m.text && m.text.trim() === TELEGRAM_LOGIN_PIN) {
+              matchedChatIds.add(m.chat.id);
+            }
+          });
+          if (matchedChatIds.size === 0) {
+            alert("Telegram Notice: Abhi tak kisi ne bot ko PIN " + TELEGRAM_LOGIN_PIN + " nahi bheja hai.");
+            return;
+          }
+          matchedChatIds.forEach(chatId => {
+            fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: chatId,
+                text: msg
+              })
+            }).catch(err => console.log("Send error:", err));
+          });
+        })
+        .catch(err => alert("Telegram Network Error: " + err));
+
+      // 2. WhatsApp Redirect
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      cart = [];
+      updateCartUI();
+      closeCart();
+      document.getElementById("utrNo").value = "";
+      alert(`Order #${newOrder.id} save ho gaya! Ab WhatsApp khulega.`);
+      window.open(url, "_blank");
+    }
+
+    // ADMIN FUNCTIONS
+    function changeAdminPin() {
+      const oldPin = document.getElementById("oldPinInput").value.trim();
+      const newPin = document.getElementById("newPinInput").value.trim();
+      if (oldPin !== ADMIN_PIN) {
+        alert("Purana PIN galat hai!");
+        return;
+      }
+      if (newPin.length < 4) {
+        alert("Naya PIN kam se kam 4 digit ka rakhein.");
+        return;
+      }
+      ADMIN_PIN = newPin;
+      localStorage.setItem("husaini_admin_pin", newPin);
+      document.getElementById("oldPinInput").value = "";
+      document.getElementById("newPinInput").value = "";
+      alert("Admin PIN safaltapoorvak badal gaya hai!");
+    }
+
+    function addProduct() {
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newProdCat").value.trim() || "General";
+      const price = parseInt(document.getElementById("newProdPrice").value);
+
+      if (!name || !price) {
+        alert("Product ka naam aur price daalein.");
+        return;
+      }
+
+      if (editingProductId !== null) {
+        const prod = products.find(p => p.id === editingProductId);
+        if (prod) {
+          prod.name = name;
+          prod.category = category;
+          prod.price = price;
+          if (uploadedImgData) prod.img = uploadedImgData;
+        }
+        saveData();
+        cancelEdit();
+        renderAdminProducts();
+        alert("Product update ho gaya!");
+      } else {
+        const img = uploadedImgData || `https://via.placeholder.com/300x200/064e3b/fde68a?text=${encodeURIComponent(name)}`;
+        products.push({ id: Date.now(), name, category, price, img });
+        saveData();
+        cancelEdit();
+        renderAdminProducts();
+        alert("Product add ho gaya!");
+      }
+    }
+
+    function editProduct(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      editingProductId = id;
+      document.getElementById("prodFormTitle").innerText = "✏️ Product Edit Karein";
+      document.getElementById("newProdName").value = prod.name;
+      document.getElementById("newProdCat").value = prod.category || "";
+      document.getElementById("newProdPrice").value = prod.price;
+
+      uploadedImgData = "";
+      document.getElementById("newProdImgFile").value = "";
+      const preview = document.getElementById("imgPreview");
+      preview.src = prod.img;
+      preview.style.display = "block";
+
+      document.getElementById("prodSubmitBtn").innerText = "Update Product";
+      document.getElementById("prodCancelBtn").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cancelEdit() {
+      editingProductId = null;
+      document.getElementById("prodFormTitle").innerText = "+ Naya Product Add Karein";
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdCat").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdImgFile").value = "";
+      document.getElementById("imgPreview").style.display = "none";
+      uploadedImgData = "";
+      document.getElementById("prodSubmitBtn").innerText = "Add Product";
+      document.getElementById("prodCancelBtn").style.display = "none";
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Kya aap yeh product delete karna chahte hain?")) return;
+      if (editingProductId === id) cancelEdit();
+      products = products.filter(p => p.id !== id);
+      saveData();
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("adminProdCount").innerText = products.length;
+      const box = document.getElementById("adminProductList");
+      if (products.length === 0) {
+        box.innerHTML = "<p>Koi product nahi hai.</p>";
+        return;
+      }
+      box.innerHTML = products.map(p => `
+        <div class="admin-list-item">
+          <div class="admin-item-left">
+            <img class="admin-thumb" src="${p.img}" alt="${p.name}" />
+            <div>
+              <strong>${p.name}</strong> (${p.category || "General"})<br/>
+              <span>₹${p.price}</span>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="edit-btn" onclick="editProduct(${p.id})">Edit</button>
+            <button class="danger-btn" onclick="deleteProduct(${p.id})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // DYNAMIC PRODUCT-NAME ORDER FILTERING & COUNTS
+    function orderMatchesProduct(order, prodName) {
+      if (prodName === "All") return true;
+      if (Array.isArray(order.productNames) && order.productNames.includes(prodName)) return true;
+      return (order.items || "").toLowerCase().includes(prodName.toLowerCase());
+    }
+
+    function filterAdminOrders(prodName) {
+      adminOrderFilter = prodName;
+      renderAdminOrders();
+    }
+
+    function updateOrderStatus(id, status) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+      if (status === "Cancelled") {
+        const reason = prompt("Cancel Reason likhein (jaise: Out of Stock):", order.cancelReason || "Out of Stock");
+        if (reason === null) {
+          renderAdminOrders();
+          return;
+        }
+        order.cancelReason = reason.trim() || "Out of Stock";
+      } else {
+        order.cancelReason = "";
+      }
+      order.status = status;
+      saveData();
+      renderAdminOrders();
+    }
+
+    function saveCancelReason(id) {
+      const order = orders.find(o => o.id === id);
+      const input = document.getElementById(`reason_${id}`);
+      if (order && input) {
+        order.cancelReason = input.value.trim();
+        saveData();
+        alert("Cancel reason save ho gaya!");
+        renderAdminOrders();
+      }
+    }
+
+    function updateAllOrdersStatus(status) {
+      if (orders.length === 0) {
+        alert("Koi order maujood nahi hai.");
+        return;
+      }
+      if (!confirm(`Kya aap sabhi ${orders.length} orders ko "${status}" mark karna chahte hain?`)) return;
+      orders.forEach(o => {
+        o.status = status;
+        if (status !== "Cancelled") o.cancelReason = "";
+      });
+      saveData();
+      renderAdminOrders();
+      alert(`Sabhi orders ab "${status}" ho gaye hain!`);
+    }
+
+    function renderAdminOrders() {
+      // Dynamic tabs: All + har product jo aapne add kiya hai
+      const allProductNames = ["All", ...new Set(products.map(p => p.name))];
+      if (!allProductNames.includes(adminOrderFilter)) adminOrderFilter = "All";
+
+      const statsBox = document.getElementById("dynamicOrderStats");
+      statsBox.innerHTML = allProductNames.map(name => {
+        const count = orders.filter(o => orderMatchesProduct(o, name)).length;
+        return `
+          <button class="stat-btn ${adminOrderFilter === name ? "active" : ""}" onclick="filterAdminOrders('${name.replace(/'/g, "\\'")}')">
+            ${name}<span>${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("adminOrderCount").innerText = orders.length;
+
+      const box = document.getElementById("adminOrderList");
+      const filtered = orders.filter(o => orderMatchesProduct(o, adminOrderFilter));
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<p>${adminOrderFilter === "All" ? "Abhi tak koi order nahi aaya hai." : adminOrderFilter + " ka koi order nahi hai."}</p>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(o => `
+        <div class="order-card">
+          <strong>#${o.id}</strong> — <span class="status-badge status-${o.status}">${o.status}</span><br/>
+          <small>${o.date}</small><br/>
+          <strong>Items:</strong> ${o.items}<br/>
+          <strong>Total:</strong> ₹${o.total} (UPI, UTR: ${o.utr})<br/>
+          <strong>Customer:</strong> ${o.name} | ${o.phone}<br/>
+          <strong>Address:</strong> ${o.address}<br/>
+          ${o.status === "Cancelled" && o.cancelReason ? `<div class="cancel-reason-box"><strong>Cancel Reason:</strong> ${o.cancelReason}</div>` : ""}
+          <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+            <select onchange="updateOrderStatus('${o.id}', this.value)" style="width:auto; padding:5px 8px; font-size:12px;">
+              <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+              <option value="Confirmed" ${o.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+              <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+              <option value="Cancelled" ${o.status === "Cancelled" ? "selected" : ""}>Cancelled (Out of Stock)</option>
+            </select>
+            ${o.status === "Cancelled" ? `
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="reason_${o.id}" value="${o.cancelReason || ""}" placeholder="Cancel reason likhein..." style="padding:5px 8px; font-size:12px;" />
+                <button class="danger-btn" onclick="saveCancelReason('${o.id}')">Save</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ORDER TRACKING
+    function openTrackModal() {
+      document.getElementById("trackModal").style.display = "flex";
+    }
+    function closeTrackModal() {
+      document.getElementById("trackModal").style.display = "none";
+    }
+    function trackOrder() {
+      const id = document.getElementById("trackOrderId").value.trim().toUpperCase();
+      const resBox = document.getElementById("trackResult");
+      const order = orders.find(o => o.id.toUpperCase() === id);
+      if (!order) {
+        resBox.innerHTML = "<p style='color:#b91c1c; font-size:13px;'>Yeh Order ID nahi mili.</p>";
+        return;
+      }
+      resBox.innerHTML = `
+        <div class="order-card">
+          <strong>#${order.id}</strong> — <span class="status-badge status-${order.status}">${order.status}</span><br/>
+          <small>${order.date}</small><br/>
+          <strong>Items:</strong> ${order.items}<br/>
+          <strong>Total:</strong> ₹${order.total} (UPI)<br/>
+          <strong>Naam:</strong> ${order.name}
+          ${order.status === "Cancelled" && order.cancelReason ? `<div class="cancel-reason-box"><strong>Reason:</strong> ${order.cancelReason}</div>` : ""}
+        </div>
+      `;
+    }
+
+    // CUSTOMER ACCOUNT (Phone + Password)
+    function openAccountModal() {
+      document.getElementById("accountModal").style.display = "flex";
+      renderAccountUI();
+    }
+    function closeAccountModal() {
+      document.getElementById("accountModal").style.display = "none";
+    }
+    function loginOrSignup() {
+      const phone = document.getElementById("accPhone").value.trim();
+      const pass = document.getElementById("accPass").value.trim();
+      if (!phone || !pass) {
+        alert("Mobile number aur password dono daalein.");
+        return;
+      }
+      if (!customers[phone]) {
+        customers[phone] = pass;
+        localStorage.setItem("store_customers", JSON.stringify(customers));
+        alert("Naya account ban gaya aur login ho gaya!");
+      } else if (customers[phone] !== pass) {
+        alert("Galat password!");
+        return;
+      }
+      currentCustomer = phone;
+      localStorage.setItem("current_customer", phone);
+      document.getElementById("accPhone").value = "";
+      document.getElementById("accPass").value = "";
+      renderAccountUI();
+    }
+    function logoutAccount() {
+      currentCustomer = null;
+      localStorage.removeItem("current_customer");
+      renderAccountUI();
+    }
+    function renderAccountUI() {
+      const authBox = document.getElementById("authBox");
+      const dash = document.getElementById("accountDashboard");
+      if (!currentCustomer) {
+        authBox.style.display = "flex";
+        dash.style.display = "none";
+        return;
+      }
+      authBox.style.display = "none";
+      dash.style.display = "block";
+      document.getElementById("loggedPhone").innerText = currentCustomer;
+
+      const myOrders = orders.filter(o => o.phone === currentCustomer);
+      const list = document.getElementById("myOrdersList");
+      if (myOrders.length === 0) {
+        list.innerHTML = "<p style='font-size:13px; color:#666;'>Is number se abhi koi order nahi hai.</p>";
+        return;
+      }
+      list.innerHTML = myOrders.map(o => `
+        <div class="order-card">
+          <strong>#${o.id}</strong> — <span class="status-badge status-${o.status}">${o.status}</span><br/>
+          <small>${o.date}</small><br/>
+          <strong>Items:</strong> ${o.items}<br/>
+          <strong>Total:</strong> ₹${o.total}
+          ${o.status === "Cancelled" && o.cancelReason ? `<div class="cancel-reason-box"><strong>Reason:</strong> ${o.cancelReason}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    renderCategoryTabs();
+    renderProducts();
+  </script>
+</body>
+</html>
